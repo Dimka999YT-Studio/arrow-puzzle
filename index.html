@@ -848,7 +848,12 @@ function generateLevel(l, rng){
   for (let i=0;i<norm.length;i++){
     const a=norm[i];
     if (rL>0){ a.type='rotator'; rL--; }
-    else if (dL>0){ a.type='deceiver'; dL--; }
+    else if (dL>0){
+      // обманная стрелка летит в обратную сторону: путь должен быть свободен (иначе блокер перекроет её навсегда)
+      const ddir=(a.dir+4)%8;
+      if (!pathClearForGen(a,arrows.filter(function(x){return x.id!==a.id;}),g,ddir)) continue;
+      a.type='deceiver'; dL--;
+    }
     else if (mL>0){
       a.type='mirror'; a.color=MIRROR_COLOR;
       const mdir=getMirrorDir(a,g);
