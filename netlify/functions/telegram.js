@@ -43,7 +43,6 @@ const CATALOG = {
   prem_galaxy: { name: 'Галактика', price: 250 },
   prem_ice: { name: 'Ледяная', price: 350 },
   prem_volcano: { name: 'Вулкан', price: 350 },
-  prem_gift_black: { name: 'Чёрная', price: 999 },
   // особые
   no_ads: { name: 'Убрать рекламу', price: 359 },
   double_crystals: { name: 'Двойные кристаллы', price: 118 },

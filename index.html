@@ -505,7 +505,6 @@ const DONATE_ITEMS = {
     { id:'prem_galaxy', name:'Галактика', desc:'Туманность', price:250, theme:'galaxy', icon:'🌌' },
     { id:'prem_ice', name:'Ледяная', desc:'Голубые тона', price:350, theme:'ice', icon:'❄' },
     { id:'prem_volcano', name:'Вулкан', desc:'Раскалённая лава', price:350, theme:'volcano', icon:'🌋' },
-    { id:'prem_gift_black', name:'Чёрная', desc:'Подарок 13-го дня', price:999, theme:'black', icon:'🖤' },
   ],
   special: [
     { id:'no_ads', name:'Убрать рекламу', desc:'Без просмотра', price:359, special:'no_ads', icon:'🚫' },
@@ -632,6 +631,7 @@ const ALL_SKINS = SHOP_ITEMS.skins.concat(DONATE_ITEMS.skins).concat([
 ]);
 const ALL_THEMES = SHOP_ITEMS.themes.concat(DONATE_ITEMS.themes).concat([
   { id:'prem_gift_sky', name:'Небесная', desc:'Подарок 4-го дня', theme:'gift_sky', icon:'💙' },
+  { id:'prem_gift_black', name:'Чёрная', desc:'Подарок 13-го дня', theme:'black', icon:'🖤' },
   { id:'cosmos_space', name:'Космическая', desc:'Космический магазин', theme:'cosmos_space', icon:'🌌' },
   { id:'cosmos_pink', name:'Розовая', desc:'Космический магазин', theme:'cosmos_pink', icon:'🌸' },
   { id:'cosmos_white', name:'Белая', desc:'Космический магазин', theme:'cosmos_white', icon:'⚪' },
@@ -661,6 +661,7 @@ const state = {
   bp:newBP(),
   bagAds: 0, bagClaimed: false, bagSold: 450,
   cosmos: 0, clickerClicks: 0, clickerAdsWatched: 0, lastClickerAdTime: 0,
+  giftRestoreAds: 0, giftRestoreKey: '',
 };
 
 const Sound = (function(){
@@ -713,6 +714,7 @@ function save(){
       undosInventory:state.undosInventory, hintsInventory:state.hintsInventory,
       bp: state.bp,
       bagAds: state.bagAds, bagClaimed: state.bagClaimed, bagSold: state.bagSold,
+      giftRestoreAds: state.giftRestoreAds, giftRestoreKey: state.giftRestoreKey,
       cosmos: state.cosmos, clickerClicks: state.clickerClicks,
       clickerAdsWatched: state.clickerAdsWatched, lastClickerAdTime: state.lastClickerAdTime,
     });
@@ -751,6 +753,8 @@ function applySaveData(d){
   state.bagAds = d.bagAds || 0;
   state.bagClaimed = d.bagClaimed || false;
   state.bagSold = d.bagSold || 450;
+  state.giftRestoreAds = d.giftRestoreAds || 0;
+  state.giftRestoreKey = d.giftRestoreKey || '';
   state.cosmos = d.cosmos || 0;
   state.clickerClicks = d.clickerClicks || 0;
   state.clickerAdsWatched = d.clickerAdsWatched || 0;
@@ -868,13 +872,24 @@ function checkPath(a, arrows, g, ovr){
   }
   return {clear:true};
 }
-function findHintArrow(arr, g){
+// Все стрелки, которые можно убрать прямо сейчас
+function findSafeArrows(arr, g){
+  const out=[];
   for (let i=0;i<arr.length;i++){
     const a=arr[i];
     if (a.removed||a.type==='blocker') continue;
-    if (checkPath(a,arr,g).clear) return a;
+    if (checkPath(a,arr,g).clear) out.push(a);
   }
-  return null;
+  return out;
+}
+function findHintArrow(arr, g){ return findSafeArrows(arr,g)[0]||null; }
+// Кэш для бустера «Показать ходы»: пересчитываем только когда поле изменилось
+let safeCache={sig:'',list:[]};
+function getSafeArrowsCached(){
+  let sig=state.gridSize+':';
+  for (let i=0;i<state.arrows.length;i++){ const a=state.arrows[i]; sig+=a.removed?'x':a.dir; }
+  if (safeCache.sig!==sig){ safeCache={sig:sig,list:findSafeArrows(state.arrows,state.gridSize)}; }
+  return safeCache.list;
 }
 
 const canvas = $('#game-canvas');
@@ -1017,8 +1032,10 @@ function render(time){
       else { drawArrowByForm(p.x,p.y,arrowSize,a.dir,a.color,state.activeSkin,1,sc,gl,0,time); drawArrowDecorations(p.x,p.y,arrowSize,a,time); }
     }
     if (state.boosters.show_moves>0 && !state.animating){
-      const hint=findHintArrow(state.arrows,state.gridSize);
-      if (hint){ const p=gridToPixel(hint.x,hint.y,lay); ctx.save(); ctx.globalAlpha=0.4+0.4*Math.sin(time/150); ctx.strokeStyle='#3fb950'; ctx.lineWidth=3; ctx.beginPath(); ctx.arc(p.x,p.y,arrowSize*1.6,0,Math.PI*2); ctx.stroke(); ctx.restore(); }
+      const safe=getSafeArrowsCached();
+      ctx.save(); ctx.globalAlpha=0.6+0.3*Math.sin(time/150); ctx.strokeStyle='#3fb950'; ctx.lineWidth=3; // пульсация 0.3–0.9, чтобы кольцо не пропадало совсем
+      for (let i=0;i<safe.length;i++){ const p=gridToPixel(safe[i].x,safe[i].y,lay); ctx.beginPath(); ctx.arc(p.x,p.y,arrowSize*1.6,0,Math.PI*2); ctx.stroke(); }
+      ctx.restore();
     }
     if (state.settings.showPath && state.hoverArrowId!==null && !state.animating){
       const a=state.arrows.filter(function(x){return x.id===state.hoverArrowId && !x.removed;})[0];
@@ -1415,7 +1432,7 @@ function playArrow(arrow){
         else {
           state.flyingArrow=null; state.animating=false; arrow.removed=true;
           spawnParticles(p.x,p.y,arrow.color,8,2);
-          for (const kk in state.boosters) if (state.boosters[kk]>0) state.boosters[kk]--;
+          for (const kk in state.boosters) if (kk!=='show_moves' && state.boosters[kk]>0) state.boosters[kk]--; // «Показать ходы» действует весь уровень
           if (!(state.boosters.freeze_rotators>0)) rotateAll();
           updateGameHUD(); checkWin();
         }
@@ -1862,13 +1879,41 @@ function renderGifts(){
   st.classList.remove('warn');
   if (cl){ st.innerHTML='✓ Сегодняшний подарок получен. Возвращайся <b>завтра</b>!'; cb.disabled=true; cb.textContent='Уже получено'; return; }
   const df=dayDiff(state.lastGiftDate);
+  const rdone=giftRestoreDone();
   if (df===1){ st.innerHTML='🎁 Тебе доступен <b>подарок дня '+cd+'</b>!<br>Посмотри 1 рекламу, чтобы забрать'; cb.disabled=false; cb.textContent='▶ Смотреть 1 рекламу и забрать'; }
-  else if (df>=2 && cd>1){ st.classList.add('warn'); st.innerHTML='⚠️ Ты пропустил <b>'+(df-1)+'</b> дн. Серия: <b>'+(cd-1)+'</b>.<br>Восстанови серию за 4 рекламы или начни заново'; cb.style.display='none'; rb.style.display='block'; rsb.style.display='block'; rb.textContent='▶ Восстановить серию (4 рекламы) — день '+cd; }
+  else if (df>=2 && cd>1){ st.classList.add('warn'); st.innerHTML='⚠️ Ты пропустил <b>'+(df-1)+'</b> дн. Серия: <b>'+(cd-1)+'</b>.<br>Восстанови серию за 4 рекламы или начни заново'; cb.style.display='none'; rb.style.display='block'; rsb.style.display='block'; rb.textContent=rdone>0 ? '▶ Досмотреть: осталось '+(GIFT_RESTORE_ADS-rdone)+' из '+GIFT_RESTORE_ADS+' реклам — день '+cd : '▶ Восстановить серию ('+GIFT_RESTORE_ADS+' рекламы) — день '+cd; if (rdone>0) st.innerHTML+='<br>Уже просмотрено: <b>'+rdone+' из '+GIFT_RESTORE_ADS+'</b>'; }
   else { st.innerHTML='🎁 Тебе доступен <b>подарок дня 1</b>!<br>Посмотри 1 рекламу, чтобы забрать'; cb.disabled=false; cb.textContent='▶ Смотреть 1 рекламу и забрать'; }
 }
 function claimGiftWithAd(){ watchAdsSequence(1).then(function(ok){ if (ok) giveGiftReward(state.giftDay||1); }); }
-function restoreGiftStreak(){ watchAdsSequence(4).then(function(ok){ if (ok) giveGiftReward(state.giftDay||1); }); }
-function resetGiftStreak(){ state.giftDay=1; state.lastGiftDate=null; save(); renderGifts(); toast('Серия сброшена. Забирай подарок дня 1!'); }
+// Восстановление серии: 4 рекламы. Каждая просмотренная засчитывается сразу и сохраняется,
+// поэтому сбой AdsGram («слишком часто» и т.п.) не сжигает прогресс: можно досмотреть позже.
+// Прогресс привязан к конкретной оборванной серии (день + дата последнего подарка); у новой серии он начинается с нуля.
+const GIFT_RESTORE_ADS = 4;
+let giftRestoreBusy = false;
+function giftRestoreKeyNow(){ return (state.giftDay||1)+'|'+(state.lastGiftDate||''); }
+function giftRestoreDone(){ return state.giftRestoreKey===giftRestoreKeyNow() ? Math.min(GIFT_RESTORE_ADS, state.giftRestoreAds||0) : 0; }
+function clearGiftRestore(){ state.giftRestoreAds=0; state.giftRestoreKey=''; }
+function restoreGiftStreak(){
+  if (giftRestoreBusy) return;
+  if (state.giftRestoreKey!==giftRestoreKeyNow()){ state.giftRestoreKey=giftRestoreKeyNow(); state.giftRestoreAds=0; }
+  giftRestoreBusy=true;
+  function next(){
+    if (state.giftRestoreAds>=GIFT_RESTORE_ADS){
+      const day=state.giftDay||1;
+      clearGiftRestore(); giftRestoreBusy=false;
+      giveGiftReward(day); return;
+    }
+    toast('Реклама '+(state.giftRestoreAds+1)+' из '+GIFT_RESTORE_ADS,1500);
+    showRewardedAdPromise().then(function(){
+      state.giftRestoreAds++; save(); renderGifts(); next();
+    }, function(e){
+      giftRestoreBusy=false; save(); renderGifts();
+      toast(adFailMessage(e)+'. Прогресс сохранён: '+state.giftRestoreAds+' из '+GIFT_RESTORE_ADS,3500);
+    });
+  }
+  next();
+}
+function resetGiftStreak(){ state.giftDay=1; state.lastGiftDate=null; clearGiftRestore(); save(); renderGifts(); toast('Серия сброшена. Забирай подарок дня 1!'); }
 function giveGiftReward(day){
   const gift=GIFT_REWARDS.filter(function(g){return g.day===day;})[0]||GIFT_REWARDS[0];
   const g=[];
@@ -1878,17 +1923,20 @@ function giveGiftReward(day){
   if (gift.xp){ bpAddXP(gift.xp); g.push('+'+gift.xp+' XP'); }
   if (gift.skin){
     const sid='prem_'+gift.skin;
-    if (state.ownedPremSkins.indexOf(sid)===-1) state.ownedPremSkins.push(sid);
-    g.push('Скин «'+gift.reward+'»');
+    const hadSkin=state.ownedPremSkins.indexOf(sid)!==-1;
+    if (!hadSkin) state.ownedPremSkins.push(sid);
+    g.push('Скин «'+gift.reward+'»'+(hadSkin?' (уже есть)':''));
   }
   if (gift.theme){
     const tid=gift.theme==='gift_sky'?'prem_gift_sky':gift.theme==='black'?'prem_gift_black':gift.theme;
-    if (state.ownedPremThemes.indexOf(tid)===-1) state.ownedPremThemes.push(tid);
-    g.push('Тема «'+(gift.theme==='gift_sky'?'Небесная':gift.theme==='black'?'Чёрная':'Новая')+'»');
+    const hadTheme=state.ownedPremThemes.indexOf(tid)!==-1;
+    if (!hadTheme) state.ownedPremThemes.push(tid);
+    g.push('Тема «'+(gift.theme==='gift_sky'?'Небесная':gift.theme==='black'?'Чёрная':'Новая')+'»'+(hadTheme?' (уже есть)':''));
   }
   if (gift.nothing) g.push('Отдых 😴');
   state.lastGiftDate=todayStr();
   state.giftDay = (day>=31) ? 1 : day+1;
+  clearGiftRestore();
   bpAddXP(75);
   save(); Sound.star(); vibrate([30,50,30]);
   $('#gift-subtitle').innerHTML='🎉 Получено: <b style="color:#f4c430">'+g.join(' + ')+'</b>';
