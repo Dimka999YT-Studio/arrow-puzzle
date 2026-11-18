@@ -16,9 +16,9 @@ const db = admin.firestore();
 
 const BOT_TOKEN = process.env.BOT_TOKEN;
 const WEBHOOK_SECRET = process.env.WEBHOOK_SECRET;
-// Тираж «Пакетика» стартует с того же числа, которое игроки видят сейчас (state.bagSold = 450).
-const BAG_START_SOLD = 450;
-const BAG_TOTAL = 1000;
+// Тираж «Пакетика»: sold = сколько уже забрали (старт с 0), всего 999 штук.
+const BAG_START_SOLD = 0;
+const BAG_TOTAL = 999;
 
 // Серверный каталог. Цена и название берутся ТОЛЬКО отсюда, а не от клиента,
 // иначе скин за 999 звёзд можно купить, отправив price: 1.
@@ -243,7 +243,7 @@ exports.handler = async (event) => {
         snap = await ref.get();
       }
       const d = snap.data();
-      return json(200, { sold: d.sold || 0, total: d.total || BAG_TOTAL });
+      return json(200, { sold: d.sold || 0, total: BAG_TOTAL });
     } catch (err) {
       console.error('get-sold error:', err);
       return json(500, { error: 'Server error' });
@@ -267,7 +267,7 @@ exports.handler = async (event) => {
         const item = await t.get(itemRef);
         const claim = await t.get(claimRef);
         const sold = item.exists ? (item.data().sold || 0) : BAG_START_SOLD;
-        const total = item.exists ? (item.data().total || BAG_TOTAL) : BAG_TOTAL;
+        const total = BAG_TOTAL;
         if (claim.exists) { result = { success: true, already: true, sold }; return; } // повторный запрос не увеличивает тираж
         if (sold >= total) { const e = new Error('SOLD_OUT'); e.sold = sold; throw e; }
         t.set(claimRef, { userId, claimedAt: admin.firestore.FieldValue.serverTimestamp() });

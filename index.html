@@ -659,7 +659,7 @@ const state = {
   currentInventoryTab:'skins',
   pendingBuy:null,
   bp:newBP(),
-  bagAds: 0, bagClaimed: false, bagSold: 450,
+  bagAds: 0, bagClaimed: false, bagSold: 0,
   cosmos: 0, clickerClicks: 0, clickerAdsWatched: 0, lastClickerAdTime: 0,
   giftRestoreAds: 0, giftRestoreKey: '',
 };
@@ -752,7 +752,7 @@ function applySaveData(d){
   if (!state.bp.adsWatched) state.bp.adsWatched = 0;
   state.bagAds = d.bagAds || 0;
   state.bagClaimed = d.bagClaimed || false;
-  state.bagSold = d.bagSold || 450;
+  state.bagSold = d.bagSold || 0;
   state.giftRestoreAds = d.giftRestoreAds || 0;
   state.giftRestoreKey = d.giftRestoreKey || '';
   state.cosmos = d.cosmos || 0;
@@ -1955,7 +1955,7 @@ function giveGiftReward(day){
 function renderEvent() {
   const content = $('#event-content');
   if (!content) return;
-  const isSoldOut = state.bagSold >= 1000;
+  const isSoldOut = state.bagSold >= 999;
   
   if (isSoldOut) {
     content.innerHTML = `
@@ -2024,7 +2024,7 @@ function renderEvent() {
         <div class="event-bar-fill" style="width: ${progress}%"></div>
       </div>
       <div class="event-stock">
-        Всего тираж: <b>${state.bagSold} / 1000</b> штук
+        Всего тираж: <b>${999 - state.bagSold} / 999</b> штук
       </div>
     </div>
 
@@ -2377,7 +2377,7 @@ function claimBag(){
       return true;
     }
     if (d.error === 'SOLD_OUT'){
-      state.bagSold = typeof d.sold === 'number' ? d.sold : 1000; save();
+      state.bagSold = typeof d.sold === 'number' ? d.sold : 999; save();
       toast('Пакетики разобрали :(', 4000);
       return false;
     }
