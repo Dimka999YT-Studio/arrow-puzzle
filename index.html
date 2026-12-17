@@ -244,6 +244,77 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,system-ui,sa
 #clicker-area:active{transform:scale(0.95)}
 .clicker-float{position:absolute;color:#58a6ff;font-weight:800;font-size:20px;pointer-events:none;animation:floatUp .8s ease-out forwards}
 @keyframes floatUp{0%{transform:translateY(0);opacity:1}100%{transform:translateY(-50px);opacity:0}}
+/* DG coin (меню Diogram) */
+.dg-btn{background:linear-gradient(135deg,#7c4dff,#d946ef);color:#fff;font-weight:800;box-shadow:0 4px 18px rgba(168,85,247,.45)}
+.dg-body{display:flex;flex-direction:column;gap:12px;overflow-y:auto;align-items:stretch}
+.dg-body>.btn,.dg-card .btn{width:100%;box-sizing:border-box}
+.dg-coin{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fff3b0,#f4c430 55%,#b9820a);color:#5a3b00;font-size:9px;font-weight:900;box-shadow:0 0 10px rgba(244,196,48,.6),inset 0 -2px 3px rgba(0,0,0,.25)}
+.dg-bal.pop{animation:dgPop .5s ease}
+@keyframes dgPop{0%{transform:scale(1)}40%{transform:scale(1.25);box-shadow:0 0 24px rgba(244,196,48,.8)}100%{transform:scale(1)}}
+.dg-hero{text-align:center;padding:14px 10px 6px}
+.dg-hero .dg-big{width:84px;height:84px;font-size:30px;margin:0 auto 8px;animation:dgFloat 3s ease-in-out infinite}
+.dg-hero .dg-coin{width:84px;height:84px;font-size:28px}
+@keyframes dgFloat{0%,100%{transform:translateY(0) rotateY(0)}50%{transform:translateY(-8px) rotateY(180deg)}}
+.dg-hero p{color:var(--muted);font-size:13px;margin-top:4px}
+.dg-card{background:var(--surface);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:16px;text-align:center}
+.dg-card h3{font-size:16px;margin-bottom:6px}
+.dg-card p{font-size:13px;color:var(--muted)}
+.dg-note{font-size:12px;color:var(--muted);text-align:center;line-height:1.4}
+.dg-ring{position:relative;width:130px;height:130px;margin:6px auto 10px}
+.dg-ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.dg-ring .bg{stroke:var(--surface3)}
+.dg-ring .fg{stroke:url(#dgRingGrad);transition:stroke-dashoffset .6s ease}
+.dg-ring .mid{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800}
+.dg-ring .mid b{font-size:26px;color:var(--gold)}
+.dg-ring .mid span{font-size:11px;color:var(--muted);font-weight:600}
+.dg-bar{height:10px;background:var(--bg);border-radius:6px;overflow:hidden;border:1px solid var(--surface3);margin:8px 0}
+.dg-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#7c4dff,#d946ef);transition:width .5s}
+.dg-row{display:flex;align-items:center;justify-content:center;gap:10px}
+.dg-num{width:90px;text-align:center;font-size:20px;font-weight:800;padding:8px;border-radius:10px;border:1px solid var(--surface3);background:var(--bg);color:var(--text)}
+.dg-btn-sm{padding:8px 14px;border-radius:10px;border:1px solid var(--surface3);background:var(--surface2);color:var(--text);font-weight:800;font-size:16px;cursor:pointer}
+.dg-chips{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:8px}
+.dg-chips button{padding:6px 12px;border-radius:14px;border:1px solid var(--surface3);background:var(--surface2);color:var(--text);font-size:12px;font-weight:700;cursor:pointer}
+.dg-get{font-size:22px;font-weight:800;color:#c4b5fd;margin:10px 0 2px}
+.dg-chances{display:flex;flex-direction:column;gap:6px;margin-top:10px;text-align:left}
+.dg-chances div{display:flex;align-items:center;gap:8px;font-size:13px}
+.dg-chances i{width:12px;height:12px;border-radius:4px;flex-shrink:0}
+.dg-chances span{margin-left:auto;color:var(--muted);font-weight:700}
+/* Колесо */
+.dg-wheel-wrap{position:relative;width:260px;height:260px;margin:6px auto 12px}
+.dg-wheel{width:100%;height:100%;border-radius:50%;box-shadow:0 0 0 6px #2b1f4d,0 0 30px rgba(168,85,247,.55);transition:transform 5s cubic-bezier(.12,.7,.08,1)}
+.dg-wheel text{font-weight:900;fill:#fff;paint-order:stroke;stroke:rgba(0,0,0,.45);stroke-width:2.5px}
+.dg-pointer{position:absolute;left:50%;top:-12px;transform:translateX(-50%);width:0;height:0;border-left:13px solid transparent;border-right:13px solid transparent;border-top:26px solid #f4c430;filter:drop-shadow(0 2px 4px rgba(0,0,0,.6));z-index:2}
+.dg-hub{position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fff3b0,#f4c430 55%,#b9820a);box-shadow:0 0 12px rgba(0,0,0,.5);z-index:2;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;color:#5a3b00}
+.dg-wheel-wrap.spinning .dg-pointer{animation:dgTick .12s linear infinite}
+@keyframes dgTick{0%,100%{transform:translateX(-50%) rotate(0)}50%{transform:translateX(-50%) rotate(-12deg)}}
+/* Кейс */
+.dg-case-box{font-size:84px;text-align:center;margin:4px 0;animation:dgShake 2.4s ease-in-out infinite;filter:drop-shadow(0 0 18px rgba(168,85,247,.7))}
+@keyframes dgShake{0%,80%,100%{transform:rotate(0)}84%{transform:rotate(-8deg)}88%{transform:rotate(8deg)}92%{transform:rotate(-5deg)}96%{transform:rotate(5deg)}}
+.dg-roll{position:relative;overflow:hidden;height:104px;border-radius:14px;background:var(--bg);border:1px solid var(--surface3);margin:8px 0}
+.dg-roll::before,.dg-roll::after{content:"";position:absolute;top:0;bottom:0;width:60px;z-index:2;pointer-events:none}
+.dg-roll::before{left:0;background:linear-gradient(90deg,var(--bg),transparent)}
+.dg-roll::after{right:0;background:linear-gradient(270deg,var(--bg),transparent)}
+.dg-roll .mark{position:absolute;left:50%;top:0;bottom:0;width:3px;margin-left:-1.5px;background:#f4c430;z-index:3;box-shadow:0 0 10px #f4c430}
+.dg-strip{display:flex;height:100%;will-change:transform}
+.dg-tile{flex:0 0 84px;width:84px;margin:8px 3px;height:88px;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:11px;font-weight:800;text-align:center;border:2px solid;box-sizing:border-box;line-height:1.1;padding:2px}
+.dg-tile b{font-size:22px}
+.dg-tile.t-gold{border-color:#f4c430;background:rgba(244,196,48,.12)}
+.dg-tile.t-purple{border-color:#a855f7;background:rgba(168,85,247,.14)}
+.dg-tile.t-blue{border-color:#58a6ff;background:rgba(88,166,255,.14)}
+.dg-tile.t-green{border-color:#3fb950;background:rgba(63,185,80,.12)}
+.dg-tile.t-grey{border-color:#7d8590;background:rgba(125,133,144,.1)}
+/* Эффекты */
+#dg-fx{position:fixed;inset:0;pointer-events:none;z-index:99990;overflow:hidden}
+.dg-spark{position:absolute;left:50%;top:45%;font-size:22px;opacity:0;animation:dgSpark 1.1s ease-out forwards}
+@keyframes dgSpark{0%{opacity:1;transform:translate(0,0) scale(.4) rotate(0)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.1) rotate(var(--rot))}}
+.dg-prize{position:fixed;inset:0;z-index:99991;background:rgba(5,8,14,.82);display:flex;align-items:center;justify-content:center;animation:dgFade .25s ease}
+@keyframes dgFade{from{opacity:0}to{opacity:1}}
+.dg-prize-card{background:linear-gradient(160deg,#241a45,#131a26);border:2px solid #a855f7;border-radius:22px;padding:26px 24px;text-align:center;min-width:240px;max-width:300px;box-shadow:0 0 50px rgba(168,85,247,.55);animation:dgZoom .5s cubic-bezier(.2,1.4,.4,1)}
+@keyframes dgZoom{from{transform:scale(.3);opacity:0}to{transform:scale(1);opacity:1}}
+.dg-prize-card .ic{font-size:64px;animation:dgFloat 2.4s ease-in-out infinite}
+.dg-prize-card h3{font-size:22px;margin:8px 0 4px;color:var(--gold)}
+.dg-prize-card p{font-size:13px;color:var(--muted);margin-bottom:14px}
+@media (prefers-reduced-motion:reduce){.dg-hero .dg-big,.dg-case-box,.dg-prize-card .ic{animation:none}.dg-wheel,.dg-strip{transition-duration:.01s!important}}
 </style>
 </head>
 <body>
@@ -281,9 +352,19 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,system-ui,sa
     <button class="btn btn-gold btn-block" id="btn-menu2-event">🎆 Лимитированный скин</button>
     <button class="btn btn-block" id="btn-menu2-clicker">🌌 Interstitial Galaxy</button>
     <button class="btn btn-block" id="btn-menu2-cosmos-shop">🛒 Космический магазин</button>
+    <button class="btn dg-btn btn-block" id="btn-menu2-dg">🪙 Diogram</button>
     <button class="btn btn-block" id="btn-menu2-back" style="margin-top:10px">← Назад</button>
   </div>
 </div>
+
+<div class="screen" id="screen-dg"><div class="panel">
+  <div class="panel-header">
+    <button class="btn btn-icon" id="btn-dg-back">←</button>
+    <h2 id="dg-title">Diogram</h2>
+    <div class="crystals-display dg-bal" id="dg-bal-box"><span class="dg-coin">DG</span><span id="dg-bal">0</span></div>
+  </div>
+  <div class="panel-body dg-body" id="dg-body"></div>
+</div></div>
 
 <div class="screen" id="screen-game">
   <div class="game-header"><button class="btn btn-icon" id="btn-back">←</button><div class="level-info"><div class="level-num">Уровень <span id="level-num">1</span></div><div class="level-sub"><span id="arrows-left">0</span> стрелок осталось</div></div><button class="btn btn-icon" id="btn-pause">⏸</button></div>
@@ -1553,6 +1634,7 @@ function showScreen(name){
   if (name==='shop') renderShop();
   if (name==='donate') renderDonate();
   if (name==='inventory') renderInventory();
+  if (name==='dg') dgOpen();
 }
 function renderProfile(){
   $('#p-level').textContent=state.level; $('#p-crystals').textContent=state.crystals;
@@ -2062,6 +2144,247 @@ bind('btn-play','click',function(){ Sound.resume(); startLevel(state.level,{dail
 bind('btn-daily','click',function(){ Sound.resume(); if (!canPlayDaily()){ toast('Сегодня уже пройдено!'); return; } const lvl=Math.max(15,Math.floor(state.level*0.7)); startLevel(lvl,{daily:true}); });
 bind('btn-daily-gift','click',function(){ if (state.level<12){ toast('Ежедневные подарки откроются на 12 уровне (сейчас '+state.level+')'); return; } $('#gift-status').classList.remove('warn'); renderGifts(); $('#overlay-gifts').classList.add('active'); });
 bind('btn-battlepass','click',function(){ renderBP(); setupBPTabs(); bpUpdateStats(); $('#overlay-bp').classList.add('active'); });
+// ===== DG coin (меню Diogram): баланс, реклама, колесо и кейс живут на сервере Diogram, здесь только показ =====
+const DG = { st:null, view:'hub', busy:false, rot:0, amt:1, err:'' };
+const DG_ITEMS = {
+  dg5:{big:'5',lab:'DG',cls:'t-gold',name:'5 DG',color:'#f59e0b',ic:'🪙',kind:'dg'},
+  dg2:{big:'2',lab:'DG',cls:'t-purple',name:'2 DG',color:'#8b5cf6',ic:'🪙',kind:'dg'},
+  dg1:{big:'1',lab:'DG',cls:'t-blue',name:'1 DG',color:'#6366f1',ic:'🪙',kind:'dg'},
+  gc10:{big:'10',lab:'игровых ◆',wl:'◆',cls:'t-green',name:'10 игровых кристаллов',color:'#0ea5e9',ic:'🔷',kind:'gc'},
+  cr100:{big:'0.100',lab:'кристалла',wl:'💎',cls:'t-gold',name:'0.100 кристалла',color:'#10b981',ic:'💎',kind:'bot'},
+  cr40:{big:'0.040',lab:'кристалла',wl:'💎',cls:'t-purple',name:'0.040 кристалла',color:'#10b981',ic:'💎',kind:'bot'},
+  cr10:{big:'0.010',lab:'кристалла',wl:'💎',cls:'t-grey',name:'0.010 кристалла',color:'#ec4899',ic:'💎',kind:'bot'}
+};
+const DG_PRIZE_SUB = { dg:'Добавлено на баланс DG', gc:'Добавлено в игру', bot:'Уже в боте @DiogramRobot' };
+function dgEsc(t){ return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function dgItem(id){ return DG_ITEMS[id] || {big:'?',lab:'',cls:'t-grey',name:'Приз',color:'#7d8590',ic:'🎁',kind:'dg'}; }
+function dgFmt(n){ return String(n); }
+function dgApi(action, extra){
+  const body = Object.assign({ initData:getInitData(), action:action }, extra||{});
+  return fetch('/api/dg',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
+    .then(function(r){ return r.json().catch(function(){return {};}).then(function(d){ d._http=r.status; if (!d.status) d.status = r.ok ? 'ok' : 'error'; return d; }); });
+}
+function dgSet(r){ if (r && typeof r.dg==='number') { const was=DG.st ? DG.st.dg : null; DG.st=r; if (was!==null && r.dg!==was) dgPopBal(); } dgBal(); }
+function dgBal(){ const el=$('#dg-bal'); if (el) el.textContent = DG.st ? DG.st.dg : '0'; }
+function dgPopBal(){ const b=$('#dg-bal-box'); if (!b) return; b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop'); }
+function dgErr(r){
+  if (r.status==='limit') return 'На сегодня лимит исчерпан';
+  if (r.status==='too_fast') return 'Реклама не засчитана: досмотри её до конца';
+  if (r.status==='no_dg') return 'Не хватает DG';
+  if (r._http===503) return 'DG пока настраивается, зайди позже';
+  if (r._http===429) return 'Слишком часто, подожди минуту';
+  return r.error || 'Не получилось, попробуй ещё раз';
+}
+function dgFx(emoji, n){
+  let fx=$('#dg-fx'); if (!fx){ fx=document.createElement('div'); fx.id='dg-fx'; document.body.appendChild(fx); }
+  for (let i=0;i<n;i++){
+    const s=document.createElement('span'); s.className='dg-spark'; s.textContent=Array.isArray(emoji)?emoji[i%emoji.length]:emoji;
+    const a=Math.random()*Math.PI*2, d=90+Math.random()*150;
+    s.style.setProperty('--dx',Math.round(Math.cos(a)*d)+'px'); s.style.setProperty('--dy',Math.round(Math.sin(a)*d-40)+'px'); s.style.setProperty('--rot',Math.round(Math.random()*540-270)+'deg');
+    s.style.animationDelay=(Math.random()*0.15)+'s'; fx.appendChild(s);
+    setTimeout(function(){ if (s.parentNode) s.parentNode.removeChild(s); },1500);
+  }
+}
+function dgShowAd(){
+  return new Promise(function(resolve,reject){
+    initAds();
+    if (!adController){ reject(new Error('ADS_UNAVAILABLE')); return; }   // за DG нужна настоящая реклама, «Убрать рекламу» её не заменяет
+    try { adController.show().then(function(){ try{ bpAddAdWatched(); }catch(e){} resolve(); }).catch(reject); } catch(e){ reject(e); }
+  });
+}
+async function dgWatch(purpose, count){
+  if (DG.busy) return;
+  if (!getInitData()){ toast('Открой игру в Telegram',2500); return; }
+  DG.busy=true; dgRender();
+  try {
+    for (let i=0;i<count;i++){
+      let r = await dgApi('ad_start',{purpose:purpose});
+      if (r.status!=='ok'){ toast(dgErr(r),2800); break; }
+      try { await dgShowAd(); } catch(e){ toast(adFailMessage(e),2500); break; }
+      r = await dgApi('ad_done');
+      if (r.status!=='ok'){ toast(dgErr(r),3000); break; }
+      dgSet(r);
+      if (r.gained){ dgFx(['🪙','✨','🪙'],14); }
+      dgRender();
+    }
+  } catch(e){ toast('Нет связи с сервером',2500); }
+  DG.busy=false; dgRender();
+}
+async function dgClaimGc(){
+  try {
+    const r = await dgApi('gc_claim');
+    if (r.status==='ok' && r.gc>0){ state.crystals+=r.gc; save(); toast('+'+r.gc+' ◆ игровых кристаллов',2500); dgSet(r); }
+  } catch(e){}
+}
+function dgPrize(id){
+  const it=dgItem(id);
+  const ov=document.createElement('div'); ov.className='dg-prize';
+  ov.innerHTML='<div class="dg-prize-card"><div class="ic">'+it.ic+'</div><h3>'+dgEsc(it.name)+'</h3><p>'+DG_PRIZE_SUB[it.kind]+'</p><button class="btn btn-primary btn-block" type="button">Класс!</button></div>';
+  document.body.appendChild(ov);
+  dgFx(['✨','🪙','🎉','💎','⭐'],30);
+  ov.querySelector('button').addEventListener('click',function(){ ov.remove(); dgRender(); });
+}
+// ---- отрисовка ----
+function dgTitle(){ return {hub:'Diogram',shop:'Магазин за DG',earn:'Заработать DG',games:'Мини игры',wheel:'Колесо Рулетка',cases:'Кейсы'}[DG.view] || 'Diogram'; }
+function dgChanceList(list){
+  return '<div class="dg-chances">'+list.map(function(p){ const it=dgItem(p.id); return '<div><i style="background:'+it.color+'"></i>'+dgEsc(it.name)+(it.kind==='bot'?' для DiogramRobot':'')+'<span>'+p.chance+'%</span></div>'; }).join('')+'</div>';
+}
+function dgAdBtn(have, need, purpose, doneText, label){
+  if (have>=need) return '';
+  return '<button class="btn btn-primary btn-block" type="button" data-dg="watch" data-p="'+purpose+'" data-n="'+(need-have)+'"'+(DG.busy?' disabled':'')+'>'+(DG.busy?'Смотрим рекламу…':'▶ '+label+' ('+have+'/'+need+')')+'</button>';
+}
+function dgRender(){
+  const body=$('#dg-body'); if (!body) return;
+  $('#dg-title').textContent=dgTitle(); dgBal();
+  const s=DG.st; let h='';
+  if (!s && DG.view!=='hub'){ DG.view='hub'; $('#dg-title').textContent=dgTitle(); }
+  if (DG.view==='hub'){
+    h+='<div class="dg-hero"><div class="dg-coin dg-big">DG</div><h3 style="font-size:20px">DG coin</h3><p>Зарабатывай DG за рекламу и меняй на кристаллы в боте @DiogramRobot</p></div>';
+    if (!s) h+='<div class="dg-card"><p>'+dgEsc(DG.err||'Загружаем…')+'</p></div>';
+    h+='<button class="btn btn-block" type="button" data-dg="view" data-v="shop">🛒 Магазин за DG</button>';
+    h+='<button class="btn btn-block" type="button" data-dg="view" data-v="earn">⛏ Заработать DG</button>';
+    h+='<button class="btn btn-block" type="button" data-dg="view" data-v="games">🎮 Мини игры</button>';
+  } else if (DG.view==='shop'){
+    const max=s.dg; if (DG.amt>max) DG.amt=max; if (DG.amt<1 && max>=1) DG.amt=1;
+    const get=(DG.amt*s.rate_milli/1000).toFixed(3);
+    h+='<div class="dg-card"><h3>Обмен DG на кристаллы</h3><p>1 DG = 0.025 кристалла</p><p style="margin-top:4px">Кристаллы придут в бота @DiogramRobot</p>';
+    h+='<div class="dg-row" style="margin-top:14px"><button class="dg-btn-sm" type="button" data-dg="amt" data-d="-1">−</button><input class="dg-num" id="dg-amt" type="number" min="1" max="'+max+'" value="'+DG.amt+'" inputmode="numeric"><button class="dg-btn-sm" type="button" data-dg="amt" data-d="1">+</button></div>';
+    h+='<div class="dg-chips"><button type="button" data-dg="amt" data-set="1">1</button><button type="button" data-dg="amt" data-set="10">10</button><button type="button" data-dg="amt" data-set="'+max+'">Все ('+max+')</button></div>';
+    h+='<div class="dg-get" id="dg-get">≈ '+get+' 💎</div><p style="font-size:12px;margin-bottom:12px">Твой баланс: '+s.dg+' DG</p>';
+    h+='<button class="btn btn-gold btn-block" type="button" data-dg="exchange"'+((DG.busy||max<1||DG.amt<1)?' disabled':'')+'>'+(max<1?'Сначала заработай DG':'Обменять')+'</button></div>';
+    h+='<button class="btn btn-block" type="button" data-dg="bot">Открыть @DiogramRobot</button>';
+  } else if (DG.view==='earn'){
+    const C=2*Math.PI*54, off=C*(1-s.earn_prog/s.earn_per_dg);
+    const left=s.earn_limit-s.earn_ads;
+    h+='<div class="dg-card"><h3>3 рекламы = 1 DG</h3><div class="dg-ring"><svg viewBox="0 0 130 130"><defs><linearGradient id="dgRingGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c4dff"/><stop offset="1" stop-color="#f4c430"/></linearGradient></defs><circle class="bg" cx="65" cy="65" r="54" fill="none" stroke-width="12"/><circle class="fg" cx="65" cy="65" r="54" fill="none" stroke-width="12" stroke-linecap="round" stroke-dasharray="'+C.toFixed(1)+'" stroke-dashoffset="'+off.toFixed(1)+'"/></svg><div class="mid"><b>'+s.earn_prog+'/'+s.earn_per_dg+'</b><span>до монеты</span></div></div>';
+    h+='<div class="dg-bar"><i style="width:'+Math.round(s.earn_ads/s.earn_limit*100)+'%"></i></div><p>Сегодня: '+s.earn_ads+' из '+s.earn_limit+' реклам</p></div>';
+    h+= left>0 ? '<button class="btn btn-primary btn-block" type="button" data-dg="watch" data-p="earn" data-n="1"'+(DG.busy?' disabled':'')+'>'+(DG.busy?'Смотрим рекламу…':'▶ Смотреть рекламу')+'</button>' : '<div class="dg-card"><p>Лимит на сегодня выбран. Приходи завтра!</p></div>';
+  } else if (DG.view==='games'){
+    h+='<button class="btn btn-block" type="button" data-dg="view" data-v="wheel">🎡 Колесо Рулетка'+(s.wheel_done?'':' <span style="color:var(--gold)">• доступно</span>')+'</button>';
+    h+='<button class="btn btn-block" type="button" data-dg="view" data-v="cases">🎁 Кейсы'+(s.case_done?'':' <span style="color:var(--gold)">• доступно</span>')+'</button>';
+  } else if (DG.view==='wheel'){
+    h+='<div class="dg-card"><p>Привет! Посмотри '+s.wheel_need+' реклам и крути колесо.<br>Лимит: 1 прокрут в день</p></div>';
+    h+='<div class="dg-wheel-wrap" id="dg-wheel-wrap"><div class="dg-pointer"></div><div class="dg-hub">DG</div>'+dgWheelSvg(s.wheel)+'</div>';
+    if (s.wheel_done) h+='<div class="dg-card"><p>Сегодня ты уже крутил колесо. Приходи завтра!</p></div>';
+    else if (s.wheel_ads<s.wheel_need) h+=dgAdBtn(s.wheel_ads,s.wheel_need,'wheel','','Смотреть рекламу');
+    else h+='<button class="btn btn-gold btn-block" type="button" data-dg="spin"'+(DG.busy?' disabled':'')+'>🎡 Крутить колесо</button>';
+    h+='<div class="dg-card"><h3>Что может выпасть</h3>'+dgChanceList(s.wheel)+'</div>';
+  } else if (DG.view==='cases'){
+    h+='<div class="dg-card"><h3>Free case</h3><p>Стоит: '+s.case_need+' реклам · лимит 1 открытие в день</p><div id="dg-case-stage"><div class="dg-case-box">🎁</div></div>';
+    if (s.case_done) h+='<p style="margin:8px 0">Сегодня ты уже открывал кейс. Приходи завтра!</p>';
+    else if (s.case_ads<s.case_need) h+='<div class="dg-bar"><i style="width:'+Math.round(s.case_ads/s.case_need*100)+'%"></i></div>'+dgAdBtn(s.case_ads,s.case_need,'case','','Смотреть рекламу');
+    else h+='<button class="btn btn-gold btn-block" type="button" data-dg="case"'+(DG.busy?' disabled':'')+'>🎁 Открыть кейс</button>';
+    h+='</div><div class="dg-card"><h3>Что внутри</h3>'+dgChanceList(s.case)+'</div>';
+  }
+  body.innerHTML=h;
+}
+function dgWheelSvg(list){
+  let a=0, paths='', texts='';
+  list.forEach(function(p){
+    const span=p.chance*3.6, a2=a+span, it=dgItem(p.id);
+    const pt=function(deg,r){ const rad=deg*Math.PI/180; return (100+r*Math.sin(rad)).toFixed(2)+' '+(100-r*Math.cos(rad)).toFixed(2); };
+    paths+='<path d="M100 100 L'+pt(a,96)+' A96 96 0 '+(span>180?1:0)+' 1 '+pt(a2,96)+' Z" fill="'+it.color+'" stroke="#1b1236" stroke-width="2"/>';
+    const mid=a+span/2;
+    texts+='<g transform="rotate('+mid.toFixed(1)+' 100 100)"><text x="100" y="40" text-anchor="middle" font-size="'+(it.big.length>3?11:15)+'">'+dgEsc(it.big)+'</text><text x="100" y="52" text-anchor="middle" font-size="9">'+dgEsc(it.wl||it.lab)+'</text></g>';
+    p._c=mid; p._s=span; a=a2;
+  });
+  return '<svg class="dg-wheel" id="dg-wheel" viewBox="0 0 200 200" style="transform:rotate('+DG.rot+'deg)">'+paths+texts+'</svg>';
+}
+async function dgSpin(){
+  if (DG.busy) return; DG.busy=true; dgRender();
+  let r;
+  try { r = await dgApi('spin'); } catch(e){ r={status:'error'}; }
+  if (r.status!=='ok' || !r.prize){ DG.busy=false; toast(dgErr(r),3000); dgRefresh(); return; }
+  const list=DG.st.wheel, idx=r.prize.index, p=list[idx];
+  dgSet(r); const wheel=$('#dg-wheel'), wrap=$('#dg-wheel-wrap');
+  if (r.prize.gc) dgClaimGc();
+  if (!wheel || p._c===undefined){ DG.busy=false; dgPrize(r.prize.id); return; }
+  const jitter=(Math.random()-0.5)*(p._s-8);
+  const base=((DG.rot%360)+360)%360;
+  const need=((360-p._c+jitter-base)%360+360)%360;
+  DG.rot += 360*6+need;
+  wrap.classList.add('spinning');
+  void wheel.offsetWidth;
+  wheel.style.transform='rotate('+DG.rot+'deg)';
+  setTimeout(function(){ if (wrap) wrap.classList.remove('spinning'); },4300);
+  setTimeout(function(){ DG.busy=false; dgPrize(r.prize.id); },5300);
+}
+async function dgOpenCase(){
+  if (DG.busy) return; DG.busy=true; dgRender();
+  let r;
+  try { r = await dgApi('case'); } catch(e){ r={status:'error'}; }
+  if (r.status!=='ok' || !r.prize){ DG.busy=false; toast(dgErr(r),3000); dgRefresh(); return; }
+  const list=DG.st.case, win=r.prize.id;
+  dgSet(r);
+  const stage=$('#dg-case-stage');
+  if (!stage){ DG.busy=false; dgPrize(win); return; }
+  const WIN=34, TW=90, tiles=[];
+  const pick=function(){ let n=Math.random()*100, acc=0; for (let i=0;i<list.length;i++){ acc+=list[i].chance; if (n<acc) return list[i].id; } return list[list.length-1].id; };
+  for (let i=0;i<42;i++) tiles.push(i===WIN?win:pick());
+  stage.innerHTML='<div class="dg-roll" id="dg-roll"><div class="mark"></div><div class="dg-strip" id="dg-strip">'+tiles.map(function(id){ const it=dgItem(id); return '<div class="dg-tile '+it.cls+'"><b'+(it.big.length>3?' style="font-size:16px"':'')+'>'+dgEsc(it.big)+'</b>'+dgEsc(it.lab)+'</div>'; }).join('')+'</div></div><button class="btn btn-block" type="button" id="dg-skip" style="padding:6px">Пропустить</button>';
+  const strip=$('#dg-strip'), roll=$('#dg-roll'); let done=false;
+  const target=-(WIN*TW+TW/2-roll.clientWidth/2+(Math.random()-0.5)*40);
+  const finish=function(){ if (done) return; done=true; DG.busy=false; dgPrize(win); };
+  void strip.offsetWidth;
+  strip.style.transition='transform 5s cubic-bezier(.1,.75,.12,1)';
+  strip.style.transform='translateX('+target+'px)';
+  setTimeout(finish,5300);
+  $('#dg-skip').addEventListener('click',function(){ strip.style.transition='none'; strip.style.transform='translateX('+target+'px)'; finish(); });
+}
+async function dgExchange(){
+  const amt=DG.amt;
+  if (DG.busy || !DG.st || amt<1 || amt>DG.st.dg) return;
+  showConfirm('Обменять '+amt+' DG на '+(amt*DG.st.rate_milli/1000).toFixed(3)+' кристалла в @DiogramRobot?', async function(ok){
+    if (!ok) return;
+    DG.busy=true; dgRender();
+    let r;
+    try { r = await dgApi('exchange',{amount:amt}); } catch(e){ r={status:'error'}; }
+    DG.busy=false;
+    if (r.status==='ok'){ dgSet(r); dgFx(['💎','✨','💎'],22); toast('Готово! +'+(r.crystals_milli/1000).toFixed(3)+' кристалла в @DiogramRobot',3500); DG.amt=Math.min(DG.amt, r.dg)||1; }
+    else toast(dgErr(r),3000);
+    dgRender();
+  });
+}
+function dgRefresh(){
+  if (!getInitData()){ DG.err='DG работает только внутри Telegram'; dgRender(); return Promise.resolve(); }
+  return dgApi('state').then(function(r){
+    if (r.status==='ok'){ dgSet(r); DG.err=''; if (r.gc_pending>0) dgClaimGc(); } else DG.err=dgErr(r);
+    dgRender();
+  }).catch(function(){ DG.err='Нет связи с сервером'; dgRender(); });
+}
+function dgOpen(){ DG.view='hub'; DG.busy=false; dgRender(); dgRefresh(); }
+(function dgBind(){
+  const body=document.getElementById('dg-body'); if (!body) return;
+  body.addEventListener('click',function(e){
+    const t=e.target.closest('[data-dg]'); if (!t || t.disabled) return;
+    const a=t.getAttribute('data-dg');
+    if (a==='view'){ DG.view=t.getAttribute('data-v'); dgRender(); }
+    else if (a==='watch') dgWatch(t.getAttribute('data-p'), parseInt(t.getAttribute('data-n'),10)||1);
+    else if (a==='spin') dgSpin();
+    else if (a==='case') dgOpenCase();
+    else if (a==='exchange') dgExchange();
+    else if (a==='bot'){ try { if (tg && tg.openTelegramLink) tg.openTelegramLink('https://t.me/DiogramRobot'); else window.open('https://t.me/DiogramRobot','_blank'); } catch(_){} }
+    else if (a==='amt'){
+      const set=t.getAttribute('data-set'); const mx=DG.st?DG.st.dg:0;
+      DG.amt = set!==null ? parseInt(set,10)||0 : DG.amt+(parseInt(t.getAttribute('data-d'),10)||0);
+      DG.amt=Math.max(mx>=1?1:0,Math.min(mx,DG.amt)); dgRender();
+    }
+  });
+  body.addEventListener('input',function(e){
+    if (e.target.id!=='dg-amt') return;
+    const mx=DG.st?DG.st.dg:0; let v=parseInt(e.target.value,10); if (!(v>=0)) v=0;
+    DG.amt=Math.min(mx,v);
+    const g=document.getElementById('dg-get'); if (g) g.textContent='≈ '+(DG.amt*DG.st.rate_milli/1000).toFixed(3)+' 💎';
+  });
+})();
+bind('btn-menu2-dg','click',function(){ showScreen('dg'); });
+bind('btn-dg-back','click',function(){
+  if (DG.busy) return;
+  if (DG.view==='wheel' || DG.view==='cases') DG.view='games';
+  else if (DG.view!=='hub') DG.view='hub';
+  else { showScreen('menu2'); return; }
+  dgRender();
+});
 bind('btn-menu2','click',function(){ showScreen('menu2'); });
 bind('btn-menu2-back','click',function(){ showScreen('menu'); });
 bind('btn-menu2-play','click',function(){ Sound.resume(); startLevel(state.level,{daily:false}); });

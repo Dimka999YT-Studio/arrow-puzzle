@@ -348,5 +348,34 @@ exports.handler = async (event) => {
     }
   }
 
+  // DG coin: баланс, реклама, колесо, кейс и обмен на кристаллы бота хранит сервер Diogram.
+  // Здесь только проверяем подпись Telegram (tg_id берём из initData) и пересылаем запрос по секретному ключу.
+  if (event.httpMethod === 'POST' && path === 'dg') {
+    try {
+      const b = parseBody(event);
+      const user = verifyTelegramData(b.initData, BOT_TOKEN);
+      if (!user) return json(401, { error: 'Unauthorized' });
+      const DIOGRAM_URL = (process.env.DIOGRAM_URL || '').replace(/\/+$/, '');
+      const GAME_KEY = process.env.TG_GAME_KEY || '';
+      if (!DIOGRAM_URL || !GAME_KEY) return json(503, { error: 'DG пока не настроен' });
+      const ACTIONS = ['state', 'ad_start', 'ad_done', 'exchange', 'spin', 'case', 'gc_claim'];
+      const action = String(b.action || '');
+      if (!ACTIONS.includes(action)) return json(400, { error: 'Bad action' });
+      const body = { tg_id: Number(user.id), action };
+      if (action === 'ad_start') body.purpose = String(b.purpose || '');
+      if (action === 'exchange') body.amount = parseInt(b.amount, 10);
+      const r = await fetch(DIOGRAM_URL + '/api/tg/dg', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'X-Game-Key': GAME_KEY },
+        body: JSON.stringify(body)
+      });
+      const data = await r.json().catch(() => ({}));
+      return json(r.status === 403 ? 502 : r.status, data);
+    } catch (err) {
+      console.error('dg error:', err);
+      return json(502, { error: 'Сервер Diogram недоступен' });
+    }
+  }
+
   return json(404, { error: 'Unknown' });
 };
